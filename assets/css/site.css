@@ -817,35 +817,48 @@ footer a:hover{color:var(--accent);}
 .page-header p.tz-note strong{color:var(--muted-strong);font-weight:600;}
 
 /* Group page: round portrait of the PI to the right of the intro */
-.page-header.has-portrait{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+.page-header.has-portrait{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;
+  margin-bottom:1.6rem;
+}
 .page-header-text{min-width:0;}
 .header-portrait{
   flex:0 0 auto;
-  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  display:flex;flex-direction:column;align-items:center;
   color:var(--ink-2);
   text-decoration:none;
   transition:opacity .15s ease;
 }
 .header-portrait:hover{opacity:.88;text-decoration:none;}
-.header-portrait span{
+.header-portrait img{
+  display:block;
+  width:104px;height:104px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-2);
+  box-shadow:0 4px 14px rgba(19,26,29,.10);
+}
+.header-portrait .portrait-name{
+  margin-top:.45rem;
   font-family:var(--serif);
   font-size:.95rem;
   font-weight:600;
   line-height:1.2;
   white-space:nowrap;
 }
-.header-portrait img{
-  display:block;
-  width:120px;height:120px;
-  border-radius:50%;
-  object-fit:cover;
-  border:1px solid var(--border-2);
-  box-shadow:0 4px 14px rgba(19,26,29,.10);
+.header-portrait .portrait-role{
+  margin-top:.1rem;
+  font-size:.74rem;
+  line-height:1.3;
+  text-align:center;
+  color:var(--muted);
 }
+.header-portrait .portrait-role span{display:block;white-space:nowrap;}
 @media (max-width:600px){
-  .page-header.has-portrait{gap:1rem;align-items:flex-start;}
+  .page-header.has-portrait{gap:1rem;margin-bottom:1.25rem;}
   .header-portrait img{width:76px;height:76px;}
-  .header-portrait span{font-size:.82rem;}
+  .header-portrait .portrait-name{font-size:.82rem;margin-top:.35rem;}
+  .header-portrait .portrait-role{font-size:.7rem;}
 }
 
 .page-header .lab-logo,

@@ -2259,6 +2259,7 @@ a.photo-link:hover::after{color:var(--accent);}
   transition:opacity .15s ease,transform .15s ease;
 }
 .photo-pop.is-on{opacity:1;transform:none;}
+.photo-pop.is-page{width:250px;}
 .photo-pop img{display:block;width:100%;height:auto;border-radius:var(--radius-sm);}
 
 .photo-box{

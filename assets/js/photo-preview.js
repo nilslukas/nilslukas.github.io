@@ -1,12 +1,14 @@
-/* Event photos on news items.
-   Markup: <a class="photo-link" href="full.jpg" data-preview="thumb.jpg"
-             data-photos="a.jpg b.jpg ...">Event name</a>
-   - Hover (mouse only): a small preview of data-preview appears by the link.
-   - Click: a viewer opens on the photos in data-photos (arrows, Esc).
-   Without JavaScript the link just opens the full photo. */
+/* Link previews and event photos.
+   - Any <a data-preview="img.jpg"> shows a small preview on hover (mouse
+     only). data-preview-kind="page" (a paper's first page) uses a narrower,
+     portrait card.
+   - <a class="photo-link" href="full.jpg" data-photos="a.jpg b.jpg ...">
+     also opens a viewer on click (arrows, Esc). Without JavaScript the link
+     just opens the full photo. */
 (function () {
+  var previews = document.querySelectorAll('a[data-preview]');
   var links = document.querySelectorAll('a.photo-link');
-  if (!links.length) return;
+  if (!previews.length && !links.length) return;
 
   var canHover = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -38,6 +40,7 @@
       document.body.appendChild(pop);
     }
     popFor = link;
+    pop.classList.toggle('is-page', link.getAttribute('data-preview-kind') === 'page');
     if (popImg.getAttribute('src') !== src) {
       popImg.onload = function () { if (popFor === link) placePop(link); };
       popImg.src = src;
@@ -131,11 +134,13 @@
     if (opener) opener.focus();
   }
 
-  Array.prototype.forEach.call(links, function (link) {
-    if (canHover) {
+  if (canHover) {
+    Array.prototype.forEach.call(previews, function (link) {
       link.addEventListener('mouseenter', function () { showPop(link); });
       link.addEventListener('mouseleave', hidePop);
-    }
+    });
+  }
+  Array.prototype.forEach.call(links, function (link) {
     link.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();

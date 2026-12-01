@@ -1111,6 +1111,24 @@ sup.adv{
   grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
   gap:.85rem 1.5rem;
 }
+/* Group page, PhD students: one row per start year */
+.year-rows{margin-top:.2rem;}
+.year-row{
+  display:grid;
+  grid-template-columns:3.4rem minmax(0,1fr);
+  column-gap:1rem;
+  padding:.8rem 0;
+  border-top:1px solid var(--border);
+}
+.year-row:first-child{border-top:0;padding-top:.45rem;}
+.year-label{
+  padding-top:1rem;
+  font-family:var(--serif);
+  font-size:1rem;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.person .avatar + .name:last-child{grid-row:1 / span 2;align-self:center;}
 .person{
   line-height:1.4;
   display:grid;
@@ -2153,6 +2171,7 @@ td,th{text-align:left;}
 
   /* People single column */
   .people{grid-template-columns:1fr;gap:.7rem 1.5rem;}
+  .year-row{grid-template-columns:2.8rem minmax(0,1fr);column-gap:.6rem;}
 
   /* Startups: diagrams and grids go single column */
   .startup-hero{grid-template-columns:1fr;gap:1.25rem;}
@@ -2275,6 +2294,9 @@ a.photo-link:hover::after{color:var(--accent);}
 }
 .photo-pop-cap[hidden]{display:none;}
 .photo-pop.no-img{width:auto;max-width:260px;}
+.photo-pop.is-face{width:auto;padding:.55rem .7rem .45rem;text-align:center;}
+.photo-pop.is-face img{width:96px;height:96px;margin:0 auto;border-radius:50%;object-fit:cover;}
+.photo-pop.is-face .photo-pop-cap{padding:.4rem 0 0;color:var(--ink-2);white-space:nowrap;}
 .photo-pop.no-img .photo-pop-cap{padding:.2rem .45rem;}
 
 .photo-box{

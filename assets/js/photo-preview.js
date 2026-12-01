@@ -1,7 +1,7 @@
 /* Link previews and event photos.
    - Any <a data-preview="img.jpg"> shows a small preview on hover (mouse
      only). data-preview-kind="page" (a paper's first page) uses a narrower,
-     portrait card. data-preview-caption adds a line under the image, such
+     portrait card; "face" (a person) a small round photo. data-preview-caption adds a line under the image, such
      as where a paper was accepted; a link with only a caption shows just
      that line. Links added later (the research map) work too.
    - <a class="photo-link" href="full.jpg" data-photos="a.jpg b.jpg ...">
@@ -45,6 +45,7 @@
     }
     popFor = link;
     pop.classList.toggle('is-page', link.getAttribute('data-preview-kind') === 'page');
+    pop.classList.toggle('is-face', link.getAttribute('data-preview-kind') === 'face');
     pop.classList.toggle('no-img', !src);
     popCap.textContent = cap || '';
     popCap.hidden = !cap;

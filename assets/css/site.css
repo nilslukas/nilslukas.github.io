@@ -660,7 +660,7 @@ table.small td.muted{color:var(--muted-2);white-space:nowrap;}
 }
 /* Every conference modifier collapses onto the same quiet teal chip */
 .venue-icml,.venue-iclr,.venue-usenix,.venue-neurips,.venue-snp,
-.venue-acl,.venue-cvpr,.venue-eccv,.venue-emnlp,.venue-eacl{
+.venue-acl,.venue-cvpr,.venue-eccv,.venue-emnlp,.venue-eacl,.venue-aaai{
   background:var(--chip-bg);
   border-color:var(--border-2);
   color:var(--accent-strong);

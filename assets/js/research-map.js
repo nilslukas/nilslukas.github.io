@@ -131,6 +131,9 @@
       venue: 'IEEE EuroS&P 2020', url: 'https://nilslukas.github.io/assets/pdfs/kacsmar_dipsi_paper.pdf' },
 
     /* Safety and security */
+    { id: 'scira', bib: 'yang2027scira', line: 'agent', year: 2027, label: 'SCIRA', note: 'prompt injection',
+      title: 'SCIRA: Pair-Free Defense Against Indirect Prompt Injection',
+      venue: 'AAAI 2027' },
     { id: 'tracer', bib: 'mishra2026tracer', line: 'agent', year: 2026, label: 'TRACER', note: 'prompt injection',
       title: 'TRACER: Trace-Regularized Training Against Indirect Prompt Injection',
       venue: 'EMNLP 2026 Findings' },

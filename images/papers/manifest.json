@@ -250,5 +250,14 @@
   "width": 480,
   "height": 399,
   "note": ""
+ },
+ "yang2027scira": {
+  "file": "images/papers/yang2027scira.jpg",
+  "source": "Overleaf SCIRA_AAAI27, Figures/figure1.pdf",
+  "page": 1,
+  "figure": "Figure 1",
+  "width": 480,
+  "height": 245,
+  "note": "Not on arXiv yet; taken from the paper source."
  }
 }

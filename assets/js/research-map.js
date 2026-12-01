@@ -29,6 +29,8 @@
      venue   venue and year
      award   optional: "oral", "spotlight", ... (draws the accent ring)
      url     optional link to the paper
+     preview optional hover image for a paper without an arXiv or local PDF
+             first page in images/previews/ (e.g. its Figure 1)
 
    Within one year, papers are listed top to bottom in the order of LINES,
    then in the order they appear here. A line that has `from` must start in a
@@ -133,7 +135,7 @@
     /* Safety and security */
     { id: 'scira', bib: 'yang2027scira', line: 'agent', year: 2027, label: 'SCIRA', note: 'prompt injection',
       title: 'SCIRA: Pair-Free Defense Against Indirect Prompt Injection',
-      venue: 'AAAI 2027' },
+      venue: 'AAAI 2027', preview: 'images/papers/yang2027scira.jpg' },
     { id: 'tracer', bib: 'mishra2026tracer', line: 'agent', year: 2026, label: 'TRACER', note: 'prompt injection',
       title: 'TRACER: Trace-Regularized Training Against Indirect Prompt Injection',
       venue: 'EMNLP 2026 Findings' },
@@ -226,6 +228,17 @@
     }
     while (out.length > 1 && SMALL.test(out[out.length - 1])) out.pop();
     return out.join(' ');
+  }
+
+  /* First-page image of a paper, rendered into images/previews/ from its
+     arXiv PDF or from a PDF in assets/pdfs/. */
+  function previewFor(url) {
+    if (!url) return null;
+    var m = url.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/);
+    if (m) return 'images/previews/arxiv-' + m[1] + '.jpg';
+    m = url.match(/\/assets\/pdfs\/([\w-]+)\.pdf$/);
+    if (m) return 'images/previews/pdf-' + m[1] + '.jpg';
+    return null;
   }
 
   function venueOf(e) {
@@ -397,6 +410,11 @@
       if (p.url) { a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; }
       else a.tabIndex = 0;
       a.setAttribute('aria-label', p.title + ', ' + p.venue + (p.award ? ', ' + p.award : ''));
+      /* Hover card (assets/js/photo-preview.js): first page and venue. */
+      var prev = previewFor(p.url);
+      if (prev) { a.setAttribute('data-preview', prev); a.setAttribute('data-preview-kind', 'page'); }
+      else if (p.preview) a.setAttribute('data-preview', p.preview);   /* e.g. Figure 1 before arXiv */
+      a.setAttribute('data-preview-caption', p.venue + (p.award ? ' \u00B7 \uD83C\uDFC6 ' + p.award.charAt(0).toUpperCase() + p.award.slice(1) : ''));
       a.appendChild(h('span', 'name', p.label));
       if (p.note) a.appendChild(h('span', 'note', p.note));
       p.node = a;

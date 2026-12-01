@@ -138,8 +138,8 @@
     .pub-note{font-size:7.5pt;font-weight:700;color:#7a4b00;line-height:1.2;margin-top:1.5pt;}
     .pub-title{color:var(--link);}
     strong.me{font-weight:700;}
-    /* Students/postdocs I advise as primary supervisor, underlined in author lists. */
-    .advisee{text-decoration:underline;text-underline-offset:1.5px;text-decoration-thickness:.4pt;}
+    /* Students and postdocs I advise: S or P superscript after the name. */
+    .advisee sup{font-size:.7em;font-weight:700;line-height:0;margin-left:.06em;color:var(--link);}
     .sec-note{font-size:7.5pt;color:var(--muted);line-height:1.3;margin-bottom:5pt;}
     /* Typography: never leave a single dangling word on a wrapped line. */
     .sec-body,.ul > li,.ol > li,.pub > div,.pub-authors,.line > span,.grant-meta,
@@ -530,13 +530,13 @@
     <section class="sec">
       <div class="sec-label">Conference Publications</div>
       <div class="sec-body">
-        <div class="sec-note"><span class="advisee">Underlined</span> authors are students and postdocs I supervise as primary advisor.</div>
+        <div class="sec-note">Superscripts mark people I advise: <span class="advisee"><sup>S</sup></span>&nbsp;students and research engineers, <span class="advisee"><sup>P</sup></span>&nbsp;postdocs.</div>
 
         <div class="pub">
           <div class="pub-meta"><div class="pub-tag">[AAAI'27]</div></div>
           <div>
             <span class="pub-title">SCIRA: Pair-Free Defense Against Indirect Prompt Injection</span>
-            <div class="pub-authors">Haoyi Yang, Salem Lahlou, <span class="advisee">Kshitij Mishra</span>, <strong class="me">Nils Lukas</strong>. AAAI Conference on Artificial Intelligence, 2027.</div>
+            <div class="pub-authors">Haoyi Yang, Salem Lahlou, <span class="advisee">Kshitij Mishra<sup>P</sup></span>, <strong class="me">Nils Lukas</strong>. AAAI Conference on Artificial Intelligence, 2027.</div>
           </div>
         </div>
 
@@ -544,7 +544,7 @@
           <div class="pub-meta"><div class="pub-tag">[NeurIPS'26]</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2606.16620" target="_blank" rel="noopener">Entropy-Gated Latent Recursion</a>
-            <div class="pub-authors"><span class="advisee">Soham Bhattacharjee</span>, <span class="advisee">Dushyant Singh Chauhan</span>, Salem Lahlou, Martin Tak&aacute;&#269;, <strong class="me">Nils Lukas</strong>. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Soham Bhattacharjee<sup>S</sup></span>, <span class="advisee">Dushyant Singh Chauhan<sup>P</sup></span>, Salem Lahlou, Martin Tak&aacute;&#269;, <strong class="me">Nils Lukas</strong>. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
           </div>
         </div>
 
@@ -552,7 +552,7 @@
           <div class="pub-meta"><div class="pub-tag">[NeurIPS'26]</div></div>
           <div>
             <span class="pub-title">PROBE: Learning to Audit Policy Compliance in Tool-Using LLM Agents</span>
-            <div class="pub-authors"><span class="advisee">Kshitij Mishra</span>, <span class="advisee">Abhijith Sharma</span>, <strong class="me">Nils Lukas</strong>, Salem Lahlou. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Kshitij Mishra<sup>P</sup></span>, <span class="advisee">Abhijith Sharma<sup>S</sup></span>, <strong class="me">Nils Lukas</strong>, Salem Lahlou. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
           </div>
         </div>
 
@@ -560,7 +560,7 @@
           <div class="pub-meta"><div class="pub-tag">[NeurIPS'26]</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2605.13095" target="_blank" rel="noopener">Watermarking Should Be Treated as a Monitoring Primitive</a>
-            <div class="pub-authors"><span class="advisee">Toluwani Aremu</span>, Jie Zhang, <strong class="me">Nils Lukas</strong>. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Toluwani Aremu<sup>S</sup></span>, Jie Zhang, <strong class="me">Nils Lukas</strong>. The Fortieth Annual Conference on Neural Information Processing Systems, 2026.</div>
           </div>
         </div>
 
@@ -568,7 +568,7 @@
           <div class="pub-meta"><div class="pub-tag">[EMNLP'26]</div><div class="pub-ar">Main Conference</div><div class="pub-ar">AR: 15.4% (2,719/17,669)</div><div class="pub-note">&#127942; Oral Presentation</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2609.01161" target="_blank" rel="noopener">CopyShield: A Cross-Level Benchmark of Copyright Defenses in LLMs</a>
-            <div class="pub-authors"><span class="advisee">Maryam Alshehyari</span>, <span class="advisee">Dushyant Chauhan</span>, <span class="advisee">Samuele Poppi</span>, Martin Tak&aacute;&#269;, Salem Lahlou, <strong class="me">Nils Lukas</strong>. Conference on Empirical Methods in Natural Language Processing (Main Conference), 2026.</div>
+            <div class="pub-authors"><span class="advisee">Maryam Alshehyari<sup>S</sup></span>, <span class="advisee">Dushyant Chauhan<sup>P</sup></span>, <span class="advisee">Samuele Poppi<sup>P</sup></span>, Martin Tak&aacute;&#269;, Salem Lahlou, <strong class="me">Nils Lukas</strong>. Conference on Empirical Methods in Natural Language Processing (Main Conference), 2026.</div>
           </div>
         </div>
 
@@ -576,7 +576,7 @@
           <div class="pub-meta"><div class="pub-tag">[EMNLP'26]</div><div class="pub-ar">Findings</div><div class="pub-ar">AR: 14.3% (2,533/17,669)</div></div>
           <div>
             <span class="pub-title">TRACER: Trace-Regularized Training Against Indirect Prompt Injection</span>
-            <div class="pub-authors"><span class="advisee">Kshitij Mishra</span>, Salem Lahlou, <strong class="me">Nils Lukas</strong>. Findings of the Association for Computational Linguistics: EMNLP, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Kshitij Mishra<sup>P</sup></span>, Salem Lahlou, <strong class="me">Nils Lukas</strong>. Findings of the Association for Computational Linguistics: EMNLP, 2026.</div>
           </div>
         </div>
 
@@ -584,7 +584,7 @@
           <div class="pub-meta"><div class="pub-tag">[ECCV'26]</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2511.19558" target="_blank" rel="noopener">SPQR: A Multi-Dimensional Benchmark for Safety Alignment under Benign Model Adaptation</a>
-            <div class="pub-authors">Mohammed Talha Alam, Nada Saadi, Fahad Shamshad, <strong class="me">Nils Lukas</strong>, Karthik Nandakumar, Fakhri Karray, <span class="advisee">Samuele Poppi</span>. European Conference on Computer Vision, 2026.</div>
+            <div class="pub-authors">Mohammed Talha Alam, Nada Saadi, Fahad Shamshad, <strong class="me">Nils Lukas</strong>, Karthik Nandakumar, Fakhri Karray, <span class="advisee">Samuele Poppi<sup>P</sup></span>. European Conference on Computer Vision, 2026.</div>
           </div>
         </div>
 
@@ -600,7 +600,7 @@
           <div class="pub-meta"><div class="pub-tag">[ICML'26]</div><div class="pub-ar">AR: 26.6% (6,352/23,918)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2602.10765" target="_blank" rel="noopener">Collaborative Threshold Watermarking</a>
-            <div class="pub-authors"><span class="advisee">Tameem Bakr</span>, Anish Ambreth, <strong class="me">Nils Lukas</strong>. The Forty-Third International Conference on Machine Learning, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Tameem Bakr<sup>S</sup></span>, Anish Ambreth, <strong class="me">Nils Lukas</strong>. The Forty-Third International Conference on Machine Learning, 2026.</div>
           </div>
         </div>
 
@@ -608,7 +608,7 @@
           <div class="pub-meta"><div class="pub-tag">[ICML'26]</div><div class="pub-ar">AR: 26.6% (6,352/23,918)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2601.21600" target="_blank" rel="noopener">CoRe: Collaborative Reasoning via Cross Teaching</a>
-            <div class="pub-authors"><span class="advisee">Kshitij Mishra</span>, Mirat Aubakirov, Martin Tak&aacute;&#269;, <strong class="me">Nils Lukas</strong>, Salem Lahlou. The Forty-Third International Conference on Machine Learning, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Kshitij Mishra<sup>P</sup></span>, Mirat Aubakirov, Martin Tak&aacute;&#269;, <strong class="me">Nils Lukas</strong>, Salem Lahlou. The Forty-Third International Conference on Machine Learning, 2026.</div>
           </div>
         </div>
 
@@ -616,7 +616,7 @@
           <div class="pub-meta"><div class="pub-tag">[ACL'26]</div><div class="pub-ar">Main Conference</div><div class="pub-ar">AR: 18.9% (2,296/12,148)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2601.06803" target="_blank" rel="noopener">Forest Before Trees: Latent Superposition for Efficient Visual Reasoning</a>
-            <div class="pub-authors">Yubo Wang, Juntian Zhang, Yichen Wu, Yankai Lin, <strong class="me">Nils Lukas</strong>, <span class="advisee">Yuhan Liu</span>. The 64th Annual Meeting of the Association for Computational Linguistics, 2026.</div>
+            <div class="pub-authors">Yubo Wang, Juntian Zhang, Yichen Wu, Yankai Lin, <strong class="me">Nils Lukas</strong>, <span class="advisee">Yuhan Liu<sup>P</sup></span>. The 64th Annual Meeting of the Association for Computational Linguistics, 2026.</div>
           </div>
         </div>
 
@@ -624,7 +624,7 @@
           <div class="pub-meta"><div class="pub-tag">[ACL'26]</div><div class="pub-ar">Findings</div><div class="pub-ar">AR: 17.8% (2,163/12,148)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2607.10787" target="_blank" rel="noopener">Detecting AI-Generated Video: A Vision-Language Dual-View Survey</a>
-            <div class="pub-authors">Dylan Xinming Hou, Juntian Zhang, Xu Gu, Yichen Wu, <strong class="me">Nils Lukas</strong>, Gus Xia, Xiuying Chen, <span class="advisee">Yuhan Liu</span>. Findings of the Association for Computational Linguistics, 2026.</div>
+            <div class="pub-authors">Dylan Xinming Hou, Juntian Zhang, Xu Gu, Yichen Wu, <strong class="me">Nils Lukas</strong>, Gus Xia, Xiuying Chen, <span class="advisee">Yuhan Liu<sup>P</sup></span>. Findings of the Association for Computational Linguistics, 2026.</div>
           </div>
         </div>
 
@@ -632,7 +632,7 @@
           <div class="pub-meta"><div class="pub-tag">[ICLR'26]</div><div class="pub-ar">AR: 27.4% (5,355/19,525)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/pdf/2507.04531" target="_blank" rel="noopener">DP-Fusion: Token-Level Differentially Private Inference for Large Language Models</a>
-            <div class="pub-authors"><span class="advisee">Rushil Thareja</span>, Preslav Nakov, <a href="https://sites.mit.edu/praneeth/" target="_blank" rel="noopener">Praneeth Vepakomma</a>, <strong class="me">Nils Lukas</strong>. The Fourteenth International Conference on Learning Representations, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Rushil Thareja<sup>S</sup></span>, Preslav Nakov, <a href="https://sites.mit.edu/praneeth/" target="_blank" rel="noopener">Praneeth Vepakomma</a>, <strong class="me">Nils Lukas</strong>. The Fourteenth International Conference on Learning Representations, 2026.</div>
           </div>
         </div>
 
@@ -640,7 +640,7 @@
           <div class="pub-meta"><div class="pub-tag">[EACL'26]</div><div class="pub-ar">Findings</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/pdf/2601.17982" target="_blank" rel="noopener">SD-E&sup2;: Semantic Exploration for Reasoning Under Token Budgets</a>
-            <div class="pub-authors"><span class="advisee">Kshitij Mishra</span>, <strong class="me">Nils Lukas</strong>, Salem Lahlou. Findings of the European Chapter of the Association for Computational Linguistics, 2026.</div>
+            <div class="pub-authors"><span class="advisee">Kshitij Mishra<sup>P</sup></span>, <strong class="me">Nils Lukas</strong>, Salem Lahlou. Findings of the European Chapter of the Association for Computational Linguistics, 2026.</div>
           </div>
         </div>
 
@@ -664,7 +664,7 @@
           <div class="pub-meta"><div class="pub-tag">[ICML'25]</div><div class="pub-ar">AR: 26.9% (3,260/12,107)</div><div class="pub-note">&#9733; Spotlight (Top 2.6%)</div></div>
           <div>
             <a class="pub-title" href="https://arxiv.org/abs/2410.02440" target="_blank" rel="noopener">Optimizing Adaptive Attacks against Content Watermarks for Language Models</a>
-            <div class="pub-authors">Abdulrahman Diaa, <span class="advisee">Toluwani Aremu</span>, <strong class="me">Nils Lukas</strong>. The Forty-Second International Conference on Machine Learning, 2025.</div>
+            <div class="pub-authors">Abdulrahman Diaa, <span class="advisee">Toluwani Aremu<sup>S</sup></span>, <strong class="me">Nils Lukas</strong>. The Forty-Second International Conference on Machine Learning, 2025.</div>
           </div>
         </div>
 

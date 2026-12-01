@@ -70,7 +70,7 @@
       <span class="venue venue-eccv">ECCV &times;1</span>
       <span class="venue venue-eacl">EACL &times;1</span>
     </div>
-    <p class="pub-legend small">Authors <span class="advisee">underlined</span> are members of my group (<a href="group.html">SPOT&nbsp;Lab</a>) whom I primarily advise; <strong>bold</strong> marks me.</p>
+    <p class="pub-legend small">Superscripts mark members of my group (<a href="group.html">SPOT&nbsp;Lab</a>) whom I advise: <sup class="adv">S</sup>&nbsp;students and research engineers, <sup class="adv">P</sup>&nbsp;postdocs. <strong>Bold</strong> marks me.</p>
     <p id="pub-loading" class="small" style="margin-bottom:1rem;">Loading publications…</p>
     <table id="pub-table" class="pub-table"></table>
   </div>
@@ -84,6 +84,7 @@
 <script src="last-updated.js"></script>
 <script src="assets/js/bg.js"></script>
 <script src="assets/js/research-map.js"></script>
+<script src="assets/js/photo-preview.js"></script>
 <!-- Visitor counting (GoatCounter, no cookies); click events in assets/js/analytics.js -->
 <script data-goatcounter="https://nilslukas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/analytics.js"></script>
@@ -411,11 +412,22 @@ function copyBib(key){
 }
 
 /* -------- SPOT Lab advisees (names as they appear in author lists) -------- */
-const ADVISEES = [
-  'Samuele Poppi','Kshitij Mishra','Dushyant Chauhan','Dushyant Singh Chauhan','Yuhan Liu',
-  'Fabian Zhang','Rushil Thareja','Toluwani Aremu','Tameem Bakr',
-  'Maryam Alshehyari','Soham Bhattacharjee','Abhijith Sharma'
-];
+/* role: S = student or research engineer, P = postdoc */
+const ADVISEES = {
+  'Samuele Poppi':'P',
+  'Kshitij Mishra':'P',
+  'Dushyant Chauhan':'P',
+  'Dushyant Singh Chauhan':'P',
+  'Yuhan Liu':'P',
+  'Fabian Zhang':'S',
+  'Rushil Thareja':'S',
+  'Toluwani Aremu':'S',
+  'Tameem Bakr':'S',
+  'Maryam Alshehyari':'S',
+  'Soham Bhattacharjee':'S',
+  'Abhijith Sharma':'S'
+};
+const ADVISEE_ROLE = {S:'Student or research engineer I advise', P:'Postdoc I advise'};
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
 /* -------- venue logos (images/venues/) --------
@@ -469,7 +481,8 @@ const PAPER_FIGURES = new Set([
   'shamshad2026raven',
   'thareja2026dpfusion',
   'wang2026forest',
-  'wu2025cowpox'
+  'wu2025cowpox',
+  'yang2027scira'
 ]);
 
 const VENUE_FILES = {      /* slug -> file in images/venues/ (sources in manifest.json) */
@@ -507,10 +520,11 @@ function renderPublications(list){
     );
     // Bold “Nils Lukas” in the author list
     let authorsHtml = (e.author||'');
-    ADVISEES.forEach(n=>{
+    Object.keys(ADVISEES).forEach(n=>{
+      const r = ADVISEES[n];
       authorsHtml = authorsHtml.replace(
         new RegExp(escapeRe(n),'g'),
-        `<span class="advisee" title="SPOT Lab member I primarily advise">${n}</span>`
+        `<span class="advisee" title="${ADVISEE_ROLE[r]}">${n}<sup class="adv">${r}</sup></span>`
       );
     });
     authorsHtml = authorsHtml

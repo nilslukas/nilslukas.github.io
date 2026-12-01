@@ -1,20 +1,20 @@
 /* Link previews and event photos.
    - Any <a data-preview="img.jpg"> shows a small preview on hover (mouse
      only). data-preview-kind="page" (a paper's first page) uses a narrower,
-     portrait card.
+     portrait card. data-preview-caption adds a line under the image, such
+     as where a paper was accepted; a link with only a caption shows just
+     that line. Links added later (the research map) work too.
    - <a class="photo-link" href="full.jpg" data-photos="a.jpg b.jpg ...">
      also opens a viewer on click (arrows, Esc). Without JavaScript the link
      just opens the full photo. */
 (function () {
-  var previews = document.querySelectorAll('a[data-preview]');
   var links = document.querySelectorAll('a.photo-link');
-  if (!previews.length && !links.length) return;
 
   var canHover = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* --- Hover preview -------------------------------------------------- */
-  var pop = null, popImg = null, popFor = null;
+  var pop = null, popImg = null, popCap = null, popFor = null;
 
   function placePop(link) {
     var r = link.getBoundingClientRect();
@@ -29,21 +29,37 @@
 
   function showPop(link) {
     var src = link.getAttribute('data-preview');
-    if (!src) return;
+    var cap = link.getAttribute('data-preview-caption');
+    if (!src && !cap) return;
     if (!pop) {
       pop = document.createElement('div');
       pop.className = 'photo-pop';
       pop.setAttribute('aria-hidden', 'true');
       popImg = document.createElement('img');
       popImg.alt = '';
+      popCap = document.createElement('div');
+      popCap.className = 'photo-pop-cap';
       pop.appendChild(popImg);
+      pop.appendChild(popCap);
       document.body.appendChild(pop);
     }
     popFor = link;
     pop.classList.toggle('is-page', link.getAttribute('data-preview-kind') === 'page');
-    if (popImg.getAttribute('src') !== src) {
+    pop.classList.toggle('no-img', !src);
+    popCap.textContent = cap || '';
+    popCap.hidden = !cap;
+    if (src && popImg.getAttribute('src') !== src) {
+      popImg.hidden = false;
       popImg.onload = function () { if (popFor === link) placePop(link); };
+      popImg.onerror = function () {          /* missing image: keep the caption */
+        popImg.hidden = true;
+        if (popFor === link) { if (cap) placePop(link); else hidePop(); }
+      };
       popImg.src = src;
+    } else if (src) {
+      popImg.hidden = false;
+    } else {
+      popImg.hidden = true;
     }
     pop.classList.add('is-on');
     placePop(link);
@@ -52,6 +68,18 @@
   function hidePop() {
     popFor = null;
     if (pop) pop.classList.remove('is-on');
+  }
+
+  var PREVIEW_SEL = 'a[data-preview], a[data-preview-caption]';
+  if (canHover) {
+    document.addEventListener('mouseover', function (e) {
+      var a = e.target.closest && e.target.closest(PREVIEW_SEL);
+      if (a && a !== popFor) showPop(a);
+    });
+    document.addEventListener('mouseout', function (e) {
+      var a = e.target.closest && e.target.closest(PREVIEW_SEL);
+      if (a && a === popFor && !(e.relatedTarget && a.contains(e.relatedTarget))) hidePop();
+    });
   }
 
   /* --- Viewer --------------------------------------------------------- */
@@ -134,12 +162,6 @@
     if (opener) opener.focus();
   }
 
-  if (canHover) {
-    Array.prototype.forEach.call(previews, function (link) {
-      link.addEventListener('mouseenter', function () { showPop(link); });
-      link.addEventListener('mouseleave', hidePop);
-    });
-  }
   Array.prototype.forEach.call(links, function (link) {
     link.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

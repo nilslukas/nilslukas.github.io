@@ -1026,19 +1026,22 @@ a.acad-link{color:var(--accent);}          /* plain links to academic ones */
 }
 .pub-table .authors strong,
 .authors strong{color:var(--ink-2);}
-/* SPOT Lab advisees — subtle dotted underline in the author lists */
+/* SPOT Lab advisees: a small superscript role after the name
+   (S = student or research engineer, P = postdoc) */
 .pub-table .authors .advisee,
-.authors .advisee{
-  text-decoration:none;
-  border-bottom:1px dotted var(--accent-bright);
-  padding-bottom:.5px;
-  cursor:help;
+.authors .advisee{cursor:help;}
+sup.adv{
+  margin-left:.08em;
+  font-family:var(--sans);
+  font-size:.66em;
+  font-weight:600;
+  line-height:0;
+  color:var(--accent);
 }
 .pub-legend{
   margin:-.15rem 0 1.25rem;
   color:var(--muted);
 }
-.pub-legend .advisee{border-bottom:1px dotted var(--accent-bright);}
 .pub-legend strong{color:var(--ink-2);}
 /* IMPORTANT: on publications, .venue is a plain journal/booktitle line,
    NOT a chip — override the global chip look. */
@@ -2261,6 +2264,18 @@ a.photo-link:hover::after{color:var(--accent);}
 .photo-pop.is-on{opacity:1;transform:none;}
 .photo-pop.is-page{width:250px;}
 .photo-pop img{display:block;width:100%;height:auto;border-radius:var(--radius-sm);}
+.photo-pop img[hidden]{display:none;}
+.photo-pop-cap{
+  padding:.4rem .3rem .15rem;
+  font-family:var(--sans);
+  font-size:.78rem;
+  font-weight:600;
+  line-height:1.35;
+  color:var(--accent-strong);
+}
+.photo-pop-cap[hidden]{display:none;}
+.photo-pop.no-img{width:auto;max-width:260px;}
+.photo-pop.no-img .photo-pop-cap{padding:.2rem .45rem;}
 
 .photo-box{
   position:fixed;

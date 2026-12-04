@@ -134,6 +134,15 @@
   "height": 97,
   "note": ""
  },
+ "lukas2026dpbits": {
+  "file": "images/papers/lukas2026dpbits.jpg",
+  "source": "https://arxiv.org/pdf/2612.05556",
+  "page": 1,
+  "figure": "Figure 1",
+  "width": 480,
+  "height": 232,
+  "note": "Left panel of Figure 1 (the DP-Bits protocol); the right panel is a results plot."
+ },
  "mahdavi2020practical": {
   "file": "images/papers/mahdavi2020practical.jpg",
   "source": "assets/pdfs/mahdavi_tpsi_paper.pdf",

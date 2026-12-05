@@ -92,7 +92,7 @@
 <script src="assets/js/bg.js"></script>
 
 <script>
-// Verified 25 Sep 2026 against official calls for papers. Entries whose
+// Verified 5 Dec 2026 against official calls for papers. Entries whose
 // deadlines have all passed are dropped and rolled to the next edition.
 // `note: "Expected"` = projected from the previous edition; no official CfP yet.
 // `rolling: true` = a venue that is always open, so it has no deadlines at all
@@ -156,7 +156,7 @@ const CONFERENCES = [
     tags: ["security", "ml"],
     link: "https://satml.org/call-for-papers/",
     location: "Reykjavik, Iceland",
-    dates: "Early May 2027",
+    dates: "May 3–6, 2027",
     deadlines: [
       { label: "Abstract Registration", date: "2026-09-22" },
       { label: "Paper", date: "2026-09-29" }
@@ -185,7 +185,7 @@ const CONFERENCES = [
     blurb: "Interdisciplinary venue for responsible and trustworthy computing — fairness, auditing, accountability, and AI governance.",
     tags: ["ml"],
     link: "https://facctconference.org/2027/cfp.html",
-    location: "TBA",
+    location: "Vila Nova de Gaia (Porto), Portugal",
     dates: "Jun 21–24, 2027",
     deadlines: [
       { label: "Abstract", date: "2026-10-27" },
@@ -217,7 +217,7 @@ const CONFERENCES = [
     tags: ["vision", "ml"],
     link: "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
     location: "Seattle, WA, USA",
-    dates: "Jun 20–25, 2027",
+    dates: "Jun 20–24, 2027",
     deadlines: [
       { label: "Paper Registration", date: "2026-11-10" },
       { label: "Paper", date: "2026-11-16" }
@@ -268,6 +268,35 @@ const CONFERENCES = [
       { label: "Round 2 Paper", date: "2026-12-11" }
     ]
   },
+  {
+    id: "icml2027",
+    name: "ICML 2027",
+    short: "ICML '27",
+    fullName: "International Conference on Machine Learning",
+    blurb: "Core ML venue alongside NeurIPS and ICLR; methods, theory, and large-scale learning.",
+    tags: ["ml"],
+    link: "https://icml.cc/Conferences/2027/CallForPapers",
+    location: "Rio de Janeiro, Brazil",
+    dates: "Jul 31–Aug 6, 2027",
+    deadlines: [
+      { label: "Abstract", date: "2027-01-14" },
+      { label: "Paper", date: "2027-01-22" }
+    ]
+  },
+  {
+    id: "sais2027",
+    name: "SAIS 2027",
+    short: "SAIS '27",
+    fullName: "USENIX Conference on Secure Agentic-AI Systems",
+    blurb: "New USENIX venue dedicated to agent security — designing, verifying, and deploying secure and privacy-preserving AI agents.",
+    tags: ["security", "ml"],
+    link: "https://www.usenix.org/conference/sais27/call-for-papers",
+    location: "Santa Clara, CA, USA",
+    dates: "Jun 7–8, 2027",
+    deadlines: [
+      { label: "Paper", date: "2027-02-04", note: "Preliminary CfP" }
+    ]
+  },
 
   // ——— Projected: no official CfP yet, dates shifted from the last edition ———
   {
@@ -303,20 +332,6 @@ const CONFERENCES = [
     ]
   },
   {
-    id: "sais2027",
-    name: "SAIS 2027",
-    short: "SAIS '27",
-    fullName: "USENIX Conference on Secure Agentic-AI Systems",
-    blurb: "New USENIX venue dedicated to agent security — designing, verifying, and deploying secure and privacy-preserving AI agents.",
-    tags: ["security", "ml"],
-    link: "https://www.usenix.org/conference/sais27",
-    location: "Santa Clara, CA, USA",
-    dates: "Jun 7–8, 2027",
-    deadlines: [
-      { label: "Paper", date: "2027-02-04", note: "Date posted, full CfP pending" }
-    ]
-  },
-  {
     id: "emnlp2027",
     name: "EMNLP 2027",
     short: "EMNLP '27",
@@ -331,21 +346,6 @@ const CONFERENCES = [
     ]
   },
   {
-    id: "icml2027",
-    name: "ICML 2027",
-    short: "ICML '27",
-    fullName: "International Conference on Machine Learning",
-    blurb: "Core ML venue alongside NeurIPS and ICLR; methods, theory, and large-scale learning.",
-    tags: ["ml"],
-    link: "https://icml.cc/",
-    location: "TBA",
-    dates: "~Jul 2027",
-    deadlines: [
-      { label: "Abstract", date: "2027-01-22", note: "Expected, TBA" },
-      { label: "Paper", date: "2027-01-28", note: "Expected, TBA" }
-    ]
-  },
-  {
     id: "iccv2027",
     name: "ICCV 2027",
     short: "ICCV '27",
@@ -354,7 +354,7 @@ const CONFERENCES = [
     tags: ["vision", "ml"],
     link: "https://iccv.thecvf.com/",
     location: "Hong Kong",
-    dates: "Oct 2–8, 2027",
+    dates: "Oct 3–7, 2027",
     deadlines: [
       { label: "Paper", date: "2027-03-05", note: "Expected, TBA" }
     ]
@@ -382,7 +382,7 @@ const CONFERENCES = [
     blurb: "The largest ML venue; spans theory, methods, applications, and datasets/benchmarks.",
     tags: ["ml"],
     link: "https://neurips.cc/",
-    location: "TBA",
+    location: "Europe (city TBA)",
     dates: "~Dec 2027",
     deadlines: [
       { label: "Abstract", date: "2027-05-03", note: "Expected, TBA" },

@@ -2353,3 +2353,6 @@ html.photo-box-open{overflow:hidden;}
   .photo-box img{border-radius:0;}
   .photo-box .pb-prev,.photo-box .pb-next{top:auto;bottom:16px;margin-top:0;}
 }
+
+/* Note for AI agents (top of every page): never printed. */
+@media print{ .agent-note{display:none !important;} }

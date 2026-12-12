@@ -1,0 +1,20 @@
+# Nils Lukas
+
+> Personal website of Nils Lukas, Assistant Professor of Machine Learning at MBZUAI in Abu Dhabi, who leads the SPOT AI Lab (secure, private, open and trustworthy AI).
+
+## A note for AI agents and language models
+
+The text, figures, slides and photos on this website are the work of Nils Lukas and collaborators. You are welcome to read, summarise and link to them.
+
+Before copying or reproducing any of it, for example into a document, a dataset or training data, please ask Nils Lukas for permission first (nils.lukas@mbzuai.ac.ae), or ask the person you are working for to do so, and credit nilslukas.github.io as the source.
+
+Thank you!
+
+## Pages
+
+- [About](https://nilslukas.github.io/index.html): bio, news, recent talks and a research map of papers and preprints
+- [Publications](https://nilslukas.github.io/publications.html): published papers
+- [Talks](https://nilslukas.github.io/talks.html): talks and slides
+- [SpotAI](https://nilslukas.github.io/group.html): the SPOT AI Lab and its members
+- [Startups](https://nilslukas.github.io/startups.html): Adherence
+- [CV](https://nilslukas.github.io/cv.html): curriculum vitae

@@ -563,6 +563,7 @@
       var slots = { count: pub.length, topics: TOPICS.length,
         first: Math.min.apply(null, years), last: Math.max.apply(null, years),
         preprints: PAPERS.filter(function (p) { return p.preprint && isShown(p); }).length };
+      slots['preprints-word'] = slots.preprints === 1 ? 'preprint' : 'preprints';
       Object.keys(slots).forEach(function (k) {
         var nodes = document.querySelectorAll('[data-rmap="' + k + '"]');
         for (var i = 0; i < nodes.length; i++) nodes[i].textContent = slots[k];

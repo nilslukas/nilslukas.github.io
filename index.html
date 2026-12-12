@@ -146,6 +146,10 @@
         <div class="news-container">
           <div class="news">
             <small class="muted">Dec'26</small>
+            <small>🎤 I was a speaker with H.E. Dr. Mohamed Al Kuwaiti, Head of Cyber Security for the UAE Government, at the <a href="https://sdgs.un.org/conferences/water2026" target="_blank" rel="noopener"><strong>2026 UN Water Conference</strong></a> in Abu Dhabi.</small>
+          </div>
+          <div class="news">
+            <small class="muted">Dec'26</small>
             <small>📄 New preprint with Tameem Bakr: <a href="https://arxiv.org/abs/2612.05556" target="_blank" rel="noopener" data-preview="images/previews/arxiv-2612.05556.jpg" data-preview-kind="page"><em>DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance</em></a>.</small>
           </div>
           <div class="news">
@@ -329,10 +333,241 @@
        BibTeX on publications.html, so a new paper there appears here too. -->
   <section id="research">
     <div class="main-container">
-      <h2>Research map <small><span data-rmap="count">29</span> papers in <span data-rmap="topics">4</span> topics, <span data-rmap="first">2020</span> to <span data-rmap="last">2026</span></small></h2>
+      <h2>Research map <small><span data-rmap="count">29</span> papers in <span data-rmap="topics">4</span> topics, <span data-rmap="first">2020</span> to <span data-rmap="last">2026</span><span data-rmap-if="preprints">, and <span data-rmap="preprints">16</span> preprints</span></small></h2>
       <figure class="rmap" id="research-map" data-papers="publications.html" aria-label="Map of my papers by topic and year">
         <noscript>The map needs JavaScript. All papers are on the <a href="publications.html">publications page</a>.</noscript>
       </figure>
+      <!-- PREPRINTS: drawn on the research map above (band "Preprints"), never on
+           publications.html. Fields: see the note at the top of
+           assets/js/research-map.js. A preprint shows by default only if it is
+           under review or accepted (status) or was updated (updated, e.g. the
+           latest arXiv version) in the last 6 months; the rest sit behind
+           "Show older preprints". Once a paper is accepted, move it to the BibTeX
+           on publications.html and delete it here. -->
+      <script id="preprints-inline" type="text/plain">
+
+@article{lukas2026dpbits,
+  title={DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance},
+  author={Nils Lukas, Tameem Bakr},
+  url={https://arxiv.org/abs/2612.05556},
+  year={2026},
+  updated={2026-12-03},
+  topic={safe},
+  label={DP-Bits},
+  note={priced guidance}
+}
+
+@article{awad2026tricking,
+  title={Tricking Synthetic Image Detectors with Amortized Generative Attacks},
+  author={Mohamed Awad, Khaled Elhady, Yasser Rohaim, Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2610.25554},
+  year={2026},
+  updated={2026-10-18},
+  topic={wm},
+  label={Tricking detectors},
+  note={synthetic images}
+}
+
+@article{yang2026selection,
+  title={Selection Is Not Learning: Choosing Model Futures},
+  author={Haoyi Yang, Kshitij Mishra, Nils Lukas, Salem Lahlou},
+  url={https://arxiv.org/abs/2610.22029},
+  year={2026},
+  updated={2026-10-15},
+  topic={reason},
+  label={Choosing model futures},
+  note={self-evolving LMs}
+}
+
+@article{jha2026causaldreamer,
+  title={CausalDreamer: Learning Predictive World Models with Latent Disentanglement},
+  author={Prince Jha, Nils Lukas, Kun Zhang, Salem Lahlou},
+  url={https://arxiv.org/abs/2610.12016},
+  year={2026},
+  updated={2026-10-08},
+  topic={reason},
+  label={CausalDreamer},
+  note={world models}
+}
+
+@article{kanwar2026memes,
+  title={Addressing Overcommitment in the Reasoning of Gendered Economic Memes under Multimodal Ambiguity},
+  author={Kushal Kanwar, Dushyant Singh Chauhan, Kapil Rana, Gopendra Vikram Singh, Nils Lukas},
+  url={https://arxiv.org/abs/2610.11724},
+  year={2026},
+  updated={2026-10-08},
+  topic={safe},
+  label={Gendered memes},
+  note={multimodal bias}
+}
+
+@article{aremu2026constitution,
+  title={Constitution-Guided Watermarking},
+  author={Toluwani Aremu, Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2610.09552},
+  year={2026},
+  updated={2026-10-23},
+  status={under review},
+  topic={wm},
+  label={Constitution-guided},
+  note={text watermarks}
+}
+
+@article{hashmi2026advsim2real,
+  title={AdvSim2Real: Training Web Agents Against Adaptive Prompt Injection in a Web World Model},
+  author={Sarim Hashmi, Mukul Ranjan, Kshitij Mishra, Mikhail Kuznetsov, Praneeth Vepakomma, Nils Lukas},
+  url={https://arxiv.org/abs/2610.08773},
+  year={2026},
+  updated={2026-10-06},
+  topic={safe},
+  label={AdvSim2Real},
+  note={web agents}
+}
+
+@article{hashmi2026noiseout,
+  title={Noise Out, Bias In: Targeted Bias Injection in Diffusion Language Models via Closed-Loop Activation Steering},
+  author={Sarim Hashmi, Mukul Ranjan, Abdelrahman Elsayed, Muhammad Umer Sheikh, Fahad Shamshad, Nils Lukas},
+  url={https://arxiv.org/abs/2610.05894},
+  year={2026},
+  updated={2026-10-05},
+  topic={safe},
+  label={Noise Out, Bias In},
+  note={diffusion LMs}
+}
+
+@article{hashmi2026certification,
+  title={Certification of Real Images through Calibrated Content Authentication},
+  author={Sarim Hashmi, Abdelrahman Elsayed, Mohammed Talha Alam, Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2610.05870},
+  year={2026},
+  updated={2026-10-06},
+  topic={wm},
+  label={Certifying real images}
+}
+
+@article{aremu2026triggertag,
+  title={The Fragility of Trigger-Tag Mechanisms for Misuse Detection in Open-Weight LLMs},
+  author={Toluwani Aremu, Manit Baser, Mohan Gurusamy, Nils Lukas, Dinil Mon Divakaran},
+  url={https://arxiv.org/abs/2610.03124},
+  year={2026},
+  updated={2026-10-02},
+  topic={safe},
+  label={Trigger tags},
+  note={misuse detection}
+}
+
+@article{jha2026context,
+  title={Context Inference Attacks Without Jailbreaks},
+  author={Prince Jha, Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2609.01663},
+  year={2026},
+  updated={2026-08-31},
+  topic={priv},
+  label={Context inference},
+  note={agent privacy}
+}
+
+@article{poppi2026gravitational,
+  title={A Gravitational Interpretation of Safety Reversion under Fine-Tuning},
+  author={Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2606.28525},
+  year={2026},
+  updated={2026-09-28},
+  topic={safe},
+  label={Safety reversion},
+  note={fine-tuning}
+}
+
+@article{waseem2026prelort,
+  title={PreLort: Prefix-Nested LoRA for Federated Fine-Tuning under Rank Heterogeneity},
+  author={Muhammad Waseem, Nurbek Tastan, Andrej Jovanovic, Nicholas D. Lane, Nils Lukas, Karthik Nandakumar, Samuel Horvath},
+  url={https://arxiv.org/abs/2606.15963},
+  year={2026},
+  updated={2026-06-14},
+  topic={priv},
+  label={PreLort},
+  note={federated LoRA}
+}
+
+@article{kasu2026cot,
+  title={When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models},
+  author={Sai Kartheek Reddy Kasu, Nils Lukas, Samuele Poppi},
+  url={https://arxiv.org/abs/2606.10740},
+  year={2026},
+  updated={2026-06-14},
+  status={accepted at an ICML 2026 workshop},
+  topic={safe},
+  label={CoT failure modes},
+  note={multi-turn}
+}
+
+@article{aremu2026activation,
+  title={Adaptively Robust LLM Monitoring via Activation Watermarking},
+  author={Toluwani Aremu, Daniil Ognev, Samuele Poppi, Nils Lukas},
+  url={https://arxiv.org/abs/2603.23171},
+  year={2026},
+  updated={2026-07-29},
+  topic={wm},
+  label={Activation watermarks},
+  note={LLM monitoring}
+}
+
+@article{thareja2026mac,
+  title={MAC: Multi-Agent Constitution Learning},
+  author={Rushil Thareja, Gautam Gupta, Francesco Pinto, Nils Lukas},
+  url={https://arxiv.org/abs/2603.15968},
+  year={2026},
+  updated={2026-03-16},
+  topic={safe},
+  label={MAC},
+  note={constitution learning}
+}
+
+@article{liu2026martingale,
+  title={Breaking the Martingale Curse: Multi-Agent Debate via Asymmetric Cognitive Potential Energy},
+  author={Yuhan Liu, Juntian Zhang, Yichen Wu, Martin Takac, Salem Lahlou, Xiuying Chen, Nils Lukas},
+  url={https://arxiv.org/abs/2603.06801},
+  year={2026},
+  updated={2026-03-06},
+  topic={reason},
+  label={Martingale curse},
+  note={multi-agent debate}
+}
+
+@article{aremu2025forgery,
+  title={Mitigating Watermark Forgery in Generative Models via Randomized Key Selection},
+  author={Toluwani Aremu, Noor Hussein, Munachiso Nwadike, Samuele Poppi, Jie Zhang, Karthik Nandakumar, Neil Gong, Nils Lukas},
+  url={https://arxiv.org/abs/2507.07871},
+  year={2025},
+  updated={2026-12-04},
+  status={submitted},
+  topic={wm},
+  label={Watermark forgery},
+  note={randomized keys}
+}
+
+@article{su2025burn,
+  title={BURN: Backdoor Unlearning via Adversarial Boundary Analysis},
+  author={Yanghao Su, Jie Zhang, Yiming Li, Tianwei Zhang, Qing Guo, Weiming Zhang, Nenghai Yu, Nils Lukas, Wenbo Zhou},
+  url={https://arxiv.org/abs/2507.10491},
+  year={2025},
+  updated={2025-07-14},
+  topic={safe},
+  label={BURN},
+  note={backdoor unlearning}
+}
+
+@article{lukas2023pick,
+  title={Pick your Poison: Undetectability versus Robustness in Data Poisoning Attacks},
+  author={Nils Lukas, Florian Kerschbaum},
+  url={https://arxiv.org/abs/2305.09671},
+  year={2023},
+  updated={2023-06-29},
+  topic={safe},
+  label={Pick your Poison},
+  note={data poisoning}
+}
+</script>
     </div>
   </section>
 

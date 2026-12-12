@@ -34,7 +34,25 @@
 
    Within one year, papers are listed top to bottom in the order of LINES,
    then in the order they appear here. A line that has `from` must start in a
-   later year than the paper it forks from. */
+   later year than the paper it forks from.
+
+   PREPRINTS are not on publications.html. They come from the block
+   <script id="preprints-inline"> on the page that holds the map (index.html),
+   and get their own band, "Preprints", above the newest year, drawn with
+   hollow dots. A page without that block (publications.html) shows none.
+   Each entry is BibTeX with these extra fields:
+
+     updated  date of the last update, YYYY-MM-DD (e.g. the latest arXiv
+              version)
+     status   optional: "under review" (or "submitted", "accepted ...")
+     topic    wm, priv, safe or reason (guessed from the title if missing)
+     label    short name on the map; note: two or three muted words
+
+   A preprint shows by default only while it is active: it is under review
+   or accepted, or it was updated within the last STALE_MONTHS months. The
+   others stay behind a "Show older preprints" button under the map. When a
+   preprint is accepted, move it to publications.html; the map then drops the
+   preprint copy (same BibTeX key or title). */
 (function () {
   'use strict';
 
@@ -136,9 +154,6 @@
     { id: 'scira', bib: 'yang2027scira', line: 'agent', year: 2027, label: 'SCIRA', note: 'prompt injection',
       title: 'SCIRA: Pair-Free Defense Against Indirect Prompt Injection',
       venue: 'AAAI 2027', preview: 'images/previews/paper-yang2027scira.jpg' },
-    { id: 'dpbits', bib: 'lukas2026dpbits', line: 'agent', year: 2026, label: 'DP-Bits', note: 'priced guidance',
-      title: 'DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance',
-      venue: 'arXiv preprint, 2026', url: 'https://arxiv.org/abs/2612.05556' },
     { id: 'tracer', bib: 'mishra2026tracer', line: 'agent', year: 2026, label: 'TRACER', note: 'prompt injection',
       title: 'TRACER: Trace-Regularized Training Against Indirect Prompt Injection',
       venue: 'EMNLP 2026 Findings' },
@@ -294,6 +309,54 @@
     return curated.filter(function (p) { return kept[p.id]; }).concat(fresh);
   }
 
+  /* ------------------------------------------------------------------
+     Preprints (see the note at the top)
+     ------------------------------------------------------------------ */
+  var STALE_MONTHS = 6;
+  var PRE = 99999;              /* row key of the Preprints band: above every year */
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var showAll = false;          /* "Show older preprints" pressed */
+
+  function monthsSince(date) {
+    var m = String(date || '').match(/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/);
+    if (!m) return Infinity;
+    var d = new Date(+m[1], (+m[2] || 1) - 1, +m[3] || 1);
+    return (Date.now() - d.getTime()) / (30.44 * 24 * 3600 * 1000);
+  }
+
+  function fromPreprint(e) {
+    var year = parseInt(e.year, 10);
+    if (!e.title || !year) return null;
+    var p = fromBib(e, year);
+    p.id = 'pre:' + e.key;
+    p.preprint = true;
+    delete p.award;
+    if (e.topic && TOPICS.some(function (t) { return t.id === e.topic; })) p.topic = e.topic;
+    if (e.label) p.label = e.label;
+    if (e.note) p.note = e.note;
+    var status = (e.status || '').trim();
+    var updated = e.updated || String(year);
+    var m = updated.match(/^(\d{4})-(\d\d)/);
+    p.active = /review|submitted|accepted/i.test(status) || monthsSince(updated) < STALE_MONTHS;
+    p.venue = 'Preprint, ' + (status || 'last updated ' + (m ? MONTHS[+m[2] - 1] + ' ' + m[1] : updated));
+    return p;
+  }
+
+  /* Preprints on this page, minus those already on publications.html. */
+  function addPreprints() {
+    var block = document.getElementById('preprints-inline');
+    if (!block) return;
+    var seen = {};
+    PAPERS.forEach(function (p) { seen[p.bib] = true; seen[norm(p.title)] = true; });
+    parseBibtex(block.textContent).forEach(function (e) {
+      var p = fromPreprint(e);
+      if (p && !seen[p.bib] && !seen[norm(p.title)]) PAPERS.push(p);
+    });
+  }
+
+  function isShown(p) { return !p.preprint || p.active || showAll; }
+  function rowKey(p) { return p.preprint ? PRE : p.year; }
+
   /* Draw once: with the publications list, or with PAPERS alone if that
      list cannot be read within a few seconds. */
   function loadPapers(done) {
@@ -302,6 +365,7 @@
       if (finished) return;
       finished = true;
       if (entries && entries.length) PAPERS = merge(PAPERS, entries);
+      addPreprints();
       done();
     }
     /* On publications.html the list is on the page itself. */
@@ -398,7 +462,7 @@
     TOPICS.forEach(function (t) {
       var box = h('div', 'rmap-topic');
       var h3 = h('h3', null, t.name);
-      var n = PAPERS.filter(function (p) { return p.topic === t.id; }).length;
+      var n = PAPERS.filter(function (p) { return p.topic === t.id && !p.preprint; }).length;
       var count = h('span', null, String(n));
       count.setAttribute('aria-label', n + ' papers');
       h3.appendChild(count);
@@ -409,7 +473,7 @@
     });
 
     PAPERS.forEach(function (p) {
-      var a = h('a', 'rmap-paper');
+      var a = h('a', p.preprint ? 'rmap-paper is-pre' : 'rmap-paper');
       if (p.url) { a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; }
       else a.tabIndex = 0;
       a.setAttribute('aria-label', p.title + ', ' + p.venue + (p.award ? ', ' + p.award : ''));
@@ -446,6 +510,9 @@
         '<circle class="d" cx="25" cy="6" r="3.2"/></svg>Papers in one line of work</p>' +
       '<p><svg viewBox="0 0 30 12"><circle class="ar" cx="15" cy="6" r="5"/><circle class="ad" cx="15" cy="6" r="2.5"/></svg>' +
         'Oral, spotlight or first place</p>' +
+      (PAPERS.some(function (p) { return p.preprint; }) ?
+        '<p><svg viewBox="0 0 30 12"><circle class="p" cx="15" cy="6" r="3"/></svg>' +
+          'Preprint, not yet published</p>' : '') +
       '<p><svg viewBox="0 0 30 12"><path class="l" d="M3,6H27"/></svg>' +
         'Related work elsewhere, shown when you ' + (canHover ? 'point at' : 'tap') + ' a paper</p>';
     stage.appendChild(key);
@@ -455,6 +522,33 @@
     stage.appendChild(card);
     root.appendChild(stage);
 
+    /* Older preprints: hidden until asked for. */
+    var hiddenPre = PAPERS.filter(function (p) { return p.preprint && !p.active; }).length;
+    var more = null;
+    if (hiddenPre) {
+      var moreP = h('p', 'rmap-more');
+      more = h('button');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      moreP.appendChild(more);
+      root.appendChild(moreP);
+      more.addEventListener('click', function () {
+        showAll = !showAll;
+        more.setAttribute('aria-expanded', String(showAll));
+        if (current && !isShown(current)) select(null);
+        label();
+        layout();
+        countSlots();
+      });
+    }
+    function label() {
+      if (!more) return;
+      more.textContent = showAll ? 'Hide older preprints'
+        : 'Show ' + hiddenPre + ' older preprint' + (hiddenPre > 1 ? 's' : '') +
+          ' (not updated in ' + STALE_MONTHS + ' months)';
+    }
+    label();
+
     document.addEventListener('click', function (e) {
       if (!canHover && current && !stage.contains(e.target)) select(null);
     });
@@ -463,13 +557,20 @@
     });
 
     /* Counts for the sentence above the figure */
-    var firstYear = Math.min.apply(null, PAPERS.map(function (p) { return p.year; }));
-    var lastYear = Math.max.apply(null, PAPERS.map(function (p) { return p.year; }));
-    var slots = { count: PAPERS.length, topics: TOPICS.length, first: firstYear, last: lastYear };
-    Object.keys(slots).forEach(function (k) {
-      var nodes = document.querySelectorAll('[data-rmap="' + k + '"]');
-      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = slots[k];
-    });
+    function countSlots() {
+      var pub = PAPERS.filter(function (p) { return !p.preprint; });
+      var years = pub.map(function (p) { return p.year; });
+      var slots = { count: pub.length, topics: TOPICS.length,
+        first: Math.min.apply(null, years), last: Math.max.apply(null, years),
+        preprints: PAPERS.filter(function (p) { return p.preprint && isShown(p); }).length };
+      Object.keys(slots).forEach(function (k) {
+        var nodes = document.querySelectorAll('[data-rmap="' + k + '"]');
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = slots[k];
+      });
+      var pre = document.querySelectorAll('[data-rmap-if="preprints"]');
+      for (var j = 0; j < pre.length; j++) pre[j].hidden = !slots.preprints;
+    }
+    countSlots();
 
     /* ------------------------------------------------------------------
        Layout
@@ -488,14 +589,17 @@
       root.classList.toggle('is-stack', mode !== 'wide');
       ROW = mode === 'wide' ? 19 : 26;
       var BAND = mode === 'wide' ? 10 : 8;      /* gap between two years        */
-      var GUT = 40;                             /* year column                  */
+      var VIS = PAPERS.filter(isShown);
+      var LV = allLines.filter(function (l) { return l.papers.some(isShown); });
+      PAPERS.forEach(function (p) { p.node.style.display = isShown(p) ? '' : 'none'; });
+      var GUT = VIS.some(function (p) { return p.preprint; }) ? 68 : 40;   /* year column */
       var GAP = mode === 'wide' ? 16 : 20;      /* gap between two topic lanes  */
 
       gRules.textContent = ''; gRails.textContent = ''; gDots.textContent = ''; gLinks.textContent = '';
       years.textContent = '';
 
       /* Natural width of every label, so that no lane is narrower than its text. */
-      PAPERS.forEach(function (p) {
+      VIS.forEach(function (p) {
         var a = p.node;
         a.style.width = 'auto';
         a.style.paddingLeft = '0';
@@ -509,9 +613,9 @@
       groups.forEach(function (group, gi) {
         if (gi) y += 26;
         var ids = group.map(function (t) { return t.id; });
-        var inGroup = PAPERS.filter(function (p) { return ids.indexOf(p.topic) >= 0; });
+        var inGroup = VIS.filter(function (p) { return ids.indexOf(p.topic) >= 0; });
         var ys = [];
-        inGroup.forEach(function (p) { if (ys.indexOf(p.year) < 0) ys.push(p.year); });
+        inGroup.forEach(function (p) { if (ys.indexOf(rowKey(p)) < 0) ys.push(rowKey(p)); });
         ys.sort(function (a, b) { return b - a; });
 
         /* 1. Rows, measured from the first year of the group. */
@@ -520,7 +624,7 @@
           if (bi) rel += BAND;
           var rows = 0;
           group.forEach(function (t) {
-            var ps = inGroup.filter(function (p) { return p.topic === t.id && p.year === yr; });
+            var ps = inGroup.filter(function (p) { return p.topic === t.id && rowKey(p) === yr; });
             ps.sort(function (a, b) {
               return (lineById[a.line].order - lineById[b.line].order) || (a.order - b.order);
             });
@@ -533,7 +637,7 @@
 
         /* 2. Rails: each line of work takes the first rail free over its span. */
         group.forEach(function (t) {
-          var lines = allLines.filter(function (l) { return l.topic === t.id; });
+          var lines = LV.filter(function (l) { return l.topic === t.id; });
           lines.sort(function (a, b) { return a.order - b.order; });
           var used = [];
           lines.forEach(function (l) {
@@ -581,7 +685,8 @@
         /* 5. Final positions. */
         bands.forEach(function (b, bi) {
           if (bi) rules.push({ y: y + b.top - BAND / 2 });
-          var label = h('span', 'rmap-year', String(b.year));
+          var label = h('span', b.year === PRE ? 'rmap-year is-pre' : 'rmap-year',
+            b.year === PRE ? 'Preprints' : String(b.year));
           label.style.top = (y + b.top) + 'px';
           label.style.height = ROW + 'px';
           label.style.lineHeight = ROW + 'px';
@@ -589,7 +694,7 @@
         });
         inGroup.forEach(function (p) { p.y = y + p.ry; });
         group.forEach(function (t) {
-          allLines.forEach(function (l) {
+          LV.forEach(function (l) {
             if (l.topic !== t.id) return;
             l.x = t.x + RAIL_PAD + l.rail * PITCH;
             l.papers.forEach(function (p) { p.x = l.x; });
@@ -598,7 +703,7 @@
         y += rel;
       });
 
-      allLines.forEach(function (l) {
+      LV.forEach(function (l) {
         var ps = l.sorted, top = ps[0].y, bottom = ps[ps.length - 1].y, d = '';
         if (l.parent) {
           var px = l.parent.x, py = l.parent.y;
@@ -613,9 +718,9 @@
         } else l.path = null;
       });
 
-      PAPERS.forEach(function (p) {
+      VIS.forEach(function (p) {
         var t = topicById[p.topic];
-        var g = s('g', { 'class': p.award ? 'dot award' : 'dot' });
+        var g = s('g', { 'class': p.preprint ? 'dot preprint' : p.award ? 'dot award' : 'dot' });
         if (p.award) {
           g.appendChild(s('circle', { cx: p.x, cy: p.y, r: 5, 'class': 'ring' }));
           g.appendChild(s('circle', { cx: p.x, cy: p.y, r: 2.5, 'class': 'core' }));
@@ -640,7 +745,7 @@
         for (var k = TOPICS.length - 1; k > 0; k--) {
           var top = 0;
           for (var j = k; j < TOPICS.length; j++) {
-            PAPERS.forEach(function (p) {
+            VIS.forEach(function (p) {
               if (p.topic === TOPICS[j].id) top = Math.max(top, p.y + ROW / 2);
             });
           }
@@ -702,7 +807,7 @@
       root.classList.toggle('is-active', !!p);
       PAPERS.forEach(function (q) {
         q.node.classList.remove('is-hot', 'is-on');
-        q.dot.classList.remove('is-hot', 'is-on');
+        if (q.dot) q.dot.classList.remove('is-hot', 'is-on');
       });
       allLines.forEach(function (l) { if (l.path) l.path.classList.remove('is-on'); });
       if (!p) { card.innerHTML = ''; return; }

@@ -88,6 +88,9 @@
 
   var PAPERS = [
     /* Watermarking */
+    { id: 'constitution', bib: 'aremu2027constitution', line: 'gen', year: 2027, label: 'Constitution-guided WM',
+      title: 'Constitution-Guided Watermarking',
+      venue: 'ICLR 2027', url: 'https://arxiv.org/abs/2610.09552' },
     { id: 'threshold', bib: 'bakr2026collaborative', line: 'own', year: 2026, label: 'Threshold watermarking',
       title: 'Collaborative Threshold Watermarking',
       venue: 'ICML 2026', url: 'https://arxiv.org/abs/2602.10765' },
@@ -177,6 +180,15 @@
       venue: 'ICLR 2024', url: 'https://arxiv.org/abs/2312.00157' },
 
     /* Reasoning */
+    { id: 'acemad', bib: 'liu2027martingale', topic: 'reason', year: 2027, label: 'Martingale curse', note: 'multi-agent debate',
+      title: 'Breaking the Martingale Curse: Multi-Agent Debate via Epistemic Asymmetry',
+      venue: 'ICLR 2027', url: 'https://arxiv.org/abs/2603.06801' },
+    { id: 'evoheir', bib: 'yang2027selection', topic: 'reason', year: 2027, label: 'Selection ≠ learning', note: 'self-evolving LMs',
+      title: 'Selection Is Not Learning: Choosing Model Futures',
+      venue: 'ICLR 2027', url: 'https://arxiv.org/abs/2610.22029' },
+    { id: 'pathbalance', bib: 'chauhan2027pathbalance', topic: 'reason', year: 2027, label: 'PathBalance', note: 'path-load imbalance',
+      title: 'PathBalance: Diagnosing Path-Load Imbalance in Dense Language Models',
+      venue: 'ICLR 2027', preview: 'images/previews/paper-chauhan2027pathbalance.jpg' },
     { id: 'eglr', bib: 'bhattacharjee2026entropy', line: 'latent', year: 2026, label: 'EGLR', note: 'latent recursion',
       title: 'Entropy-Gated Latent Recursion',
       venue: 'NeurIPS 2026', url: 'https://arxiv.org/abs/2606.16620' },

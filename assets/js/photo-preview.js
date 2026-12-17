@@ -14,7 +14,32 @@
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* --- Hover preview -------------------------------------------------- */
-  var pop = null, popImg = null, popCap = null, popFor = null;
+  var pop = null, popImg = null, popTitle = null, popAuth = null, popCap = null, popFor = null;
+
+  /* Papers behind first-page previews: a card for images/previews/arxiv-...
+     also shows the paper's title and authors (me in bold, advisees with S/P),
+     read from the BibTeX on publications.html (and the preprints on this
+     page). Needs assets/js/papers.js; without it the card shows the image. */
+  var papers = null;
+  function addPapers(text) {
+    spotParseBibtex(text).forEach(function (e) {
+      var src = spotFirstPage(e);
+      if (src) papers[src] = e;
+    });
+  }
+  function loadPapers() {
+    if (papers || typeof spotParseBibtex !== 'function') return;
+    papers = {};
+    var pre = document.getElementById('preprints-inline');
+    if (pre) addPapers(pre.textContent);
+    var bib = document.getElementById('bibtex-inline');
+    if (bib) { addPapers(bib.textContent); return; }
+    fetch('publications.html').then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<script id="bibtex-inline"[^>]*>([\s\S]*?)<\/script>/);
+      if (m) addPapers(m[1]);
+      if (popFor) showPop(popFor);            /* refresh an open card */
+    }).catch(function () {});
+  }
 
   function placePop(link) {
     var r = link.getBoundingClientRect();
@@ -37,9 +62,15 @@
       pop.setAttribute('aria-hidden', 'true');
       popImg = document.createElement('img');
       popImg.alt = '';
+      popTitle = document.createElement('div');
+      popTitle.className = 'photo-pop-title';
+      popAuth = document.createElement('div');
+      popAuth.className = 'photo-pop-authors';
       popCap = document.createElement('div');
       popCap.className = 'photo-pop-cap';
       pop.appendChild(popImg);
+      pop.appendChild(popTitle);
+      pop.appendChild(popAuth);
       pop.appendChild(popCap);
       document.body.appendChild(pop);
     }
@@ -47,6 +78,14 @@
     pop.classList.toggle('is-page', link.getAttribute('data-preview-kind') === 'page');
     pop.classList.toggle('is-face', link.getAttribute('data-preview-kind') === 'face');
     pop.classList.toggle('no-img', !src);
+    var isPage = link.getAttribute('data-preview-kind') === 'page';
+    if (isPage) loadPapers();
+    var paper = isPage && papers && src ? papers[src] : null;
+    popTitle.textContent = paper ? paper.title : '';
+    popTitle.hidden = !paper;
+    popAuth.innerHTML = paper && paper.author ? spotAuthorsHtml(paper.author) : '';
+    popAuth.hidden = !(paper && paper.author);
+    if (paper && cap === paper.title) cap = '';   /* the title is shown above */
     popCap.textContent = cap || '';
     popCap.hidden = !cap;
     if (src && popImg.getAttribute('src') !== src) {
@@ -73,6 +112,8 @@
 
   var PREVIEW_SEL = 'a[data-preview], a[data-preview-caption]';
   if (canHover) {
+    /* read the paper list now, so the first hover already has the authors */
+    if (document.querySelector('[data-preview-kind="page"], #research-map, #bibtex-inline')) loadPapers();
     document.addEventListener('mouseover', function (e) {
       var a = e.target.closest && e.target.closest(PREVIEW_SEL);
       if (a && a !== popFor) showPop(a);

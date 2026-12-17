@@ -17,6 +17,15 @@
   "height": 400,
   "note": ""
  },
+ "aremu2027constitution": {
+  "file": "images/papers/aremu2027constitution.jpg",
+  "source": "https://arxiv.org/pdf/2610.09552",
+  "page": 2,
+  "figure": "Figure 1",
+  "width": 481,
+  "height": 328,
+  "note": ""
+ },
  "bakr2026collaborative": {
   "file": "images/papers/bakr2026collaborative.jpg",
   "source": "https://arxiv.org/pdf/2602.10765",
@@ -88,6 +97,15 @@
   "width": 480,
   "height": 237,
   "note": ""
+ },
+ "liu2027martingale": {
+  "file": "images/papers/liu2027martingale.jpg",
+  "source": "https://arxiv.org/pdf/2603.06801",
+  "page": 2,
+  "figure": "Figure 1",
+  "width": 481,
+  "height": 223,
+  "note": "arXiv title differs: '...via Asymmetric Cognitive Potential Energy'; ICLR 2027 title used on the site."
  },
  "lukas2021deep": {
   "file": "images/papers/lukas2021deep.jpg",
@@ -268,5 +286,14 @@
   "width": 480,
   "height": 245,
   "note": "Not on arXiv yet; taken from the paper source."
+ },
+ "yang2027selection": {
+  "file": "images/papers/yang2027selection.jpg",
+  "source": "https://arxiv.org/pdf/2610.22029",
+  "page": 1,
+  "figure": "Figure 1",
+  "width": 481,
+  "height": 229,
+  "note": ""
  }
 }

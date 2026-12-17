@@ -1004,6 +1004,10 @@ a.acad-link{color:var(--accent);}          /* plain links to academic ones */
   color:var(--ink);
   line-height:1.35;
 }
+/* Paper title on Publications: a link that shows the first page on hover */
+.pub-table .title a.title-link{color:inherit;text-decoration:none;}
+.pub-table .title a.title-link[href]:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;}
+.pub-table .title a.title-link:not([href]){cursor:default;}
 .link-tags{
   display:inline-flex;
   flex-wrap:wrap;
@@ -2293,6 +2297,24 @@ a.photo-link:hover::after{color:var(--accent);}
   color:var(--accent-strong);
 }
 .photo-pop-cap[hidden]{display:none;}
+/* A paper's card: title and authors under its first page (photo-preview.js) */
+.photo-pop-title{
+  padding:.45rem .3rem 0;
+  font-family:var(--serif);
+  font-size:.84rem;
+  font-weight:600;
+  line-height:1.3;
+  color:var(--ink);
+}
+.photo-pop-authors{
+  padding:.2rem .3rem .15rem;
+  font-family:var(--sans);
+  font-size:.74rem;
+  line-height:1.35;
+  color:var(--muted-strong);
+}
+.photo-pop-authors strong{color:var(--ink-2);}
+.photo-pop-title[hidden],.photo-pop-authors[hidden]{display:none;}
 .photo-pop.no-img{width:auto;max-width:260px;}
 .photo-pop.is-face{width:auto;padding:.55rem .7rem .45rem;text-align:center;}
 .photo-pop.is-face img{width:96px;height:96px;margin:0 auto;border-radius:50%;object-fit:cover;}

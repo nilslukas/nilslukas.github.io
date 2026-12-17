@@ -61,7 +61,7 @@
     <div class="venue-summary">
       <span class="venue-summary-label">Publications by venue:</span>
       <span class="venue venue-icml" data-tooltip="Spotlight at ICML'25 — Optimizing Adaptive Attacks against Content Watermarks for Language Models">ICML &times;4 <a class="venue-star" href="https://arxiv.org/abs/2410.02440" target="_blank" rel="noopener">🌟</a></span>
-      <span class="venue venue-iclr" data-tooltip="Spotlight at ICLR'21 — Deep Neural Network Fingerprinting by Conferrable Adversarial Examples">ICLR &times;4 <a class="venue-star" href="https://arxiv.org/abs/1912.00888" target="_blank" rel="noopener">🌟</a></span>
+      <span class="venue venue-iclr" data-tooltip="Spotlight at ICLR'21 — Deep Neural Network Fingerprinting by Conferrable Adversarial Examples">ICLR &times;8 <a class="venue-star" href="https://arxiv.org/abs/1912.00888" target="_blank" rel="noopener">🌟</a></span>
       <span class="venue venue-neurips">NeurIPS &times;5</span>
       <span class="venue venue-usenix">USENIX &times;3</span>
       <span class="venue venue-emnlp" data-tooltip="Oral Presentation at EMNLP'26 — CopyShield: A Cross-Level Benchmark of Copyright Defenses in LLMs">EMNLP &times;3 <a class="venue-star" href="https://arxiv.org/abs/2609.01161" target="_blank" rel="noopener">🏆</a></span>
@@ -85,6 +85,7 @@
 </footer>
 <script src="last-updated.js"></script>
 <script src="assets/js/bg.js"></script>
+<script src="assets/js/papers.js"></script>
 <script src="assets/js/research-map.js"></script>
 <script src="assets/js/photo-preview.js"></script>
 <!-- Visitor counting (GoatCounter, no cookies); click events in assets/js/analytics.js -->
@@ -241,6 +242,49 @@
   pages = {177--188},
   url = {https://arxiv.org/abs/1906.07745},
   year = {2021},
+}
+
+@article{liu2027martingale,
+  title={Breaking the Martingale Curse: Multi-Agent Debate via Epistemic Asymmetry},
+  author={Yuhan Liu, Juntian Zhang, Yichen Wu, Martin Takáč, Salem Lahlou, Xiuying Chen, Nils Lukas},
+  journal={ICLR 2027},
+  url={https://arxiv.org/abs/2603.06801},
+  order={79},
+  year={2027}
+}
+
+@article{aremu2027constitution,
+  title={Constitution-Guided Watermarking},
+  author={Toluwani Aremu, Samuele Poppi, Nils Lukas},
+  journal={ICLR 2027},
+  url={https://arxiv.org/abs/2610.09552},
+  order={80},
+  year={2027}
+}
+
+@article{yang2027selection,
+  title={Selection Is Not Learning: Choosing Model Futures},
+  author={Haoyi Yang, Kshitij Mishra, Nils Lukas, Salem Lahlou},
+  journal={ICLR 2027},
+  url={https://arxiv.org/abs/2610.22029},
+  order={81},
+  year={2027}
+}
+
+% TEMPLATE, not on arXiv yet. At camera ready (due 1 March 2027): add
+%   url = {...} (arXiv or OpenReview) and code = {...} if released; put Figure 1
+%   in images/papers/chauhan2027pathbalance.jpg (+ manifest.json) and add the
+%   key to PAPER_FIGURES below. Until then the row shows the ICLR logo, and the
+%   hover shows the "camera-ready soon" page images/previews/paper-
+%   chauhan2027pathbalance.jpg: with a url, the arXiv first page replaces it
+%   (also remove the preview field in research-map.js and the news link's
+%   data-preview on index.html).
+@article{chauhan2027pathbalance,
+  title={PathBalance: Diagnosing Path-Load Imbalance in Dense Language Models},
+  author={Dushyant Singh Chauhan, Nils Lukas},
+  journal={ICLR 2027},
+  order={82},
+  year={2027}
 }
 
 @article{yang2027scira,
@@ -415,24 +459,8 @@ function copyBib(key){
   return false;
 }
 
-/* -------- SPOT Lab advisees (names as they appear in author lists) -------- */
-/* role: S = student or research engineer, P = postdoc */
-const ADVISEES = {
-  'Samuele Poppi':'P',
-  'Kshitij Mishra':'P',
-  'Dushyant Chauhan':'P',
-  'Dushyant Singh Chauhan':'P',
-  'Yuhan Liu':'P',
-  'Fabian Zhang':'S',
-  'Rushil Thareja':'S',
-  'Toluwani Aremu':'S',
-  'Tameem Bakr':'S',
-  'Maryam Alshehyari':'S',
-  'Soham Bhattacharjee':'S',
-  'Abhijith Sharma':'S'
-};
-const ADVISEE_ROLE = {S:'Student or research engineer I advise', P:'Postdoc I advise'};
-const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* SPOT Lab advisees, author formatting and first-page previews are shared
+   with the hover cards on other pages: see assets/js/papers.js. */
 
 /* -------- venue logos (images/venues/) --------
    Each paper gets the logo of the first venue named in its journal or
@@ -460,6 +488,7 @@ const VENUE_LOGOS = [
 const PAPER_FIGURES = new Set([
   'alam2026spqr',
   'alshehyari2026copyshield',
+  'aremu2027constitution',
   'bakr2026collaborative',
   'bhattacharjee2026entropy',
   'diaa2023fast',
@@ -468,6 +497,7 @@ const PAPER_FIGURES = new Set([
   'hou2026detecting',
   'hu2025mask',
   'kacsmar2020differentially',
+  'liu2027martingale',
   'lukas2021deep',
   'lukas2022sok',
   'lukas2023analyzing',
@@ -486,7 +516,8 @@ const PAPER_FIGURES = new Set([
   'thareja2026dpfusion',
   'wang2026forest',
   'wu2025cowpox',
-  'yang2027scira'
+  'yang2027scira',
+  'yang2027selection'
 ]);
 
 const VENUE_FILES = {      /* slug -> file in images/venues/ (sources in manifest.json) */
@@ -522,17 +553,8 @@ function renderPublications(list){
     const isSpotlight = /spotlight/i.test(
       (e.note||'') + ' ' + (e.journal||'') + ' ' + (e.booktitle||'')
     );
-    // Bold “Nils Lukas” in the author list
-    let authorsHtml = (e.author||'');
-    Object.keys(ADVISEES).forEach(n=>{
-      const r = ADVISEES[n];
-      authorsHtml = authorsHtml.replace(
-        new RegExp(escapeRe(n),'g'),
-        `<span class="advisee" title="${ADVISEE_ROLE[r]}">${n}<sup class="adv">${r}</sup></span>`
-      );
-    });
-    authorsHtml = authorsHtml
-      .replace(/Nils Lukas/gi,'<strong>Nils Lukas</strong>');
+    // Bold Nils Lukas, superscript S/P after advisees (assets/js/papers.js)
+    const authorsHtml = spotAuthorsHtml(e.author);
 
     const logo = venueLogo(e.journal||e.booktitle);
     let thumb = '';
@@ -542,15 +564,21 @@ function renderPublications(list){
       const name = logo.name.replace(/&/g,'&amp;');
       thumb = `<img class="is-logo" src="images/venues/${logo.file}" alt="${name}" title="${name}" loading="lazy">`;
     }
-    if(thumb && e.url) thumb = `<a href="${e.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${thumb}</a>`;
+    const page = spotFirstPage(e);
+    const pv = page ? ` data-preview="${page}" data-preview-kind="page"` : '';
+    if(thumb && (e.url || page)) thumb = `<a${e.url ? ` href="${e.url}" target="_blank" rel="noopener"` : ''} tabindex="-1" aria-hidden="true"${pv}>${thumb}</a>`;
+    const titleText = `${e.title||'Untitled'} ${isSpotlight?'':''}`;
+    const title = (e.url || page)
+      ? `<a class="title-link"${e.url ? ` href="${e.url}" target="_blank" rel="noopener"` : ''}${pv}>${titleText}</a>`
+      : titleText;
     row.innerHTML = `
       <td class="year">${e.year===lastYear ? '' : (lastYear=e.year)}</td>
       <td class="pub-thumb">${thumb}</td>
       <td class="details">
         <div class="title-row">
-          <span class="title">${e.title||'Untitled'} ${isSpotlight?'':''}</span>
+          <span class="title">${title}</span>
           <span class="link-tags">
-            ${e.url   ? `<a href="${e.url}"   target="_blank">[pdf]</a>`   : ''}
+            ${e.url   ? `<a href="${e.url}"   target="_blank"${pv}>[pdf]</a>`   : ''}
             ${e.arxiv ? `<a href="${e.arxiv}" target="_blank">[arXiv]</a>` : ''}
             ${e.code  ? `<a href="${e.code}"  target="_blank">[code]</a>`  : ''}
             <a href="#" onclick="return copyBib('${e.key}');">[bib]</a>

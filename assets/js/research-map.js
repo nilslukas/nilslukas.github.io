@@ -266,6 +266,8 @@
     if (!url) return null;
     var m = url.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/);
     if (m) return 'images/previews/arxiv-' + m[1] + '.jpg';
+    m = url.match(/preprints\.org\/manuscript\/(\d{6}\.\d{4})/);
+    if (m) return 'images/previews/preprints-' + m[1] + '.jpg';
     m = url.match(/\/assets\/pdfs\/([\w-]+)\.pdf$/);
     if (m) return 'images/previews/pdf-' + m[1] + '.jpg';
     return null;

@@ -1,7 +1,8 @@
 /* Link previews and event photos.
    - Any <a data-preview="img.jpg"> shows a small preview on hover (mouse
      only). data-preview-kind="page" (a paper's first page) uses a narrower,
-     portrait card; "face" (a person) a small round photo. data-preview-caption adds a line under the image, such
+     portrait card; "face" (a person) a small round photo; "site" (a screenshot
+     of a web page) a wider card. data-preview-caption adds a line under the image, such
      as where a paper was accepted; a link with only a caption shows just
      that line. Links added later (the research map) work too.
    - <a class="photo-link" href="full.jpg" data-photos="a.jpg b.jpg ...">
@@ -47,7 +48,14 @@
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var left = Math.min(Math.max(12, r.left), vw - w - 12);
     var top = r.bottom + gap;
-    if (top + h > vh - 12 && r.top - gap - h > 12) top = r.top - gap - h;
+    if (top + h > vh - 12) {
+      if (r.top - gap - h > 12) top = r.top - gap - h;
+      else {                                  /* fits neither below nor above: beside the link */
+        top = Math.max(12, vh - h - 12);
+        if (r.right + gap + w <= vw - 12) left = r.right + gap;
+        else if (r.left - gap - w >= 12) left = r.left - gap - w;
+      }
+    }
     pop.style.left = left + 'px';
     pop.style.top = top + 'px';
   }
@@ -77,6 +85,7 @@
     popFor = link;
     pop.classList.toggle('is-page', link.getAttribute('data-preview-kind') === 'page');
     pop.classList.toggle('is-face', link.getAttribute('data-preview-kind') === 'face');
+    pop.classList.toggle('is-site', link.getAttribute('data-preview-kind') === 'site');
     pop.classList.toggle('no-img', !src);
     var isPage = link.getAttribute('data-preview-kind') === 'page';
     if (isPage) loadPapers();

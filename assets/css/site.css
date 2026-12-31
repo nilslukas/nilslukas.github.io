@@ -2286,6 +2286,7 @@ a.photo-link:hover::after{color:var(--accent);}
 }
 .photo-pop.is-on{opacity:1;transform:none;}
 .photo-pop.is-page{width:250px;}
+.photo-pop.is-site{width:380px;}
 .photo-pop img{display:block;width:100%;height:auto;border-radius:var(--radius-sm);}
 .photo-pop img[hidden]{display:none;}
 .photo-pop-cap{

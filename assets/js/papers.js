@@ -6,8 +6,8 @@
    - spotAuthorsHtml(authors): the author list with me in bold and advisees
      marked with a superscript S or P.
    - spotFirstPage(entry): the first-page image in images/previews/ for a
-     BibTeX entry: arxiv-<id>.jpg for an arXiv url, pdf-<name>.jpg for a PDF in
-     assets/pdfs/, and paper-<bibtex key>.jpg for a paper that is not online
+     BibTeX entry: arxiv-<id>.jpg for an arXiv url, preprints-<id>.jpg for a
+     preprints.org url, pdf-<name>.jpg for a PDF in assets/pdfs/, and paper-<bibtex key>.jpg for a paper that is not online
      yet (add its key to SPOT_PAGE_PREVIEWS). */
 var SPOT_ADVISEES = {
   'Samuele Poppi':'P',
@@ -42,6 +42,8 @@ function spotAuthorsHtml(authors){
 function spotFirstPage(e){
   var m = (e.url||'').match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/);
   if(m) return 'images/previews/arxiv-' + m[1] + '.jpg';
+  m = (e.url||'').match(/preprints\.org\/manuscript\/(\d{6}\.\d{4})/);
+  if(m) return 'images/previews/preprints-' + m[1] + '.jpg';
   m = (e.url||'').match(/\/assets\/pdfs\/([\w-]+)\.pdf$/);
   if(m) return 'images/previews/pdf-' + m[1] + '.jpg';
   if(SPOT_PAGE_PREVIEWS.indexOf(e.key) >= 0) return 'images/previews/paper-' + e.key + '.jpg';
